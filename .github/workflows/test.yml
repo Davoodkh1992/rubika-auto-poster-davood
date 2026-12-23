@@ -1,0 +1,19 @@
+name: Rubika Digital Employee
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send-test-message:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send test message to Rubika
+        env:
+          BOT_TOKEN: ${{ secrets.RUBIKA_BOT_TOKEN }}
+          CHAT_ID: "YOUR_CHANNEL_ID"
+        run: |
+          curl -sS -X POST \
+            "https://botapi.rubika.ir/v3/${BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            -d "{\"chat_id\":\"${CHAT_ID}\",\"text\":\"سلام! کارمند دیجیتال باشگاه دانستنی‌ها آماده به کار است. 🚀\"}"
