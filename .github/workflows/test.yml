@@ -1,4 +1,4 @@
-name: Rubika Bot Connection Test
+name: Rubika Get Updates Test
 
 on:
   workflow_dispatch:
@@ -7,11 +7,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Test Rubika Bot
+      - name: Get Rubika Updates
         env:
           BOT_TOKEN: ${{ secrets.RUBIKA_BOT_TOKEN }}
         run: |
           curl -sS -X POST \
-            "https://botapi.rubika.ir/v3/${BOT_TOKEN}/getMe" \
+            "https://botapi.rubika.ir/v3/${BOT_TOKEN}/getUpdates" \
             -H "Content-Type: application/json" \
-            -d '{}'
+            -d '{"limit":10}'
